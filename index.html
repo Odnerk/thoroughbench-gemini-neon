@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ThoroughBench — Interactive 3D Thoroughbred Horse</title>
+    <link rel="stylesheet" href="/src/style.css" />
+  </head>
+  <body>
+    <div id="viewport"></div>
+
+    <div id="loader">
+      <div class="loader-card">
+        <div class="loader-ring"></div>
+        <div class="loader-title">Sculpting Thoroughbred</div>
+        <div class="loader-sub">Generating anatomical SDF mesh &amp; skeleton...</div>
+      </div>
+    </div>
+
+    <!-- Top-Left Title & Telemetry -->
+    <header class="hud-brand glass">
+      <div class="brand-title">Thoroughbred</div>
+      <div class="brand-meta">
+        <span id="gait-readout">Idle</span>
+        <span class="dot">·</span>
+        <span id="speed-readout">0 km/h</span>
+      </div>
+    </header>
+
+    <!-- Top-Right Appearance, Tack, Lighting & Audio -->
+    <aside class="hud-panel glass">
+      <div class="panel-group">
+        <span class="panel-label">Coat</span>
+        <div id="coat-swatches" class="swatch-row"></div>
+      </div>
+      <div class="divider"></div>
+      <div class="panel-group">
+        <span class="panel-label">Light</span>
+        <div class="pill-row compact">
+          <button class="pill active" data-light="golden">Golden</button>
+          <button class="pill" data-light="noon">Noon</button>
+          <button class="pill" data-light="dawn">Dawn</button>
+        </div>
+      </div>
+      <div class="divider"></div>
+      <div class="panel-group row-buttons">
+        <button id="btn-tack" class="pill">Tack</button>
+        <button id="btn-audio" class="pill">Sound</button>
+      </div>
+    </aside>
+
+    <!-- Toast Feedback -->
+    <div id="toast" class="toast"></div>
+
+    <!-- Bottom-Center Gait & Camera Controls -->
+    <nav class="hud-dock glass">
+      <div class="dock-section">
+        <button class="pill active" data-gait="idle">Idle</button>
+        <button class="pill" data-gait="walk">Walk</button>
+        <button class="pill" data-gait="trot">Trot</button>
+        <button class="pill" data-gait="canter">Canter</button>
+        <button class="pill" data-gait="gallop">Gallop</button>
+        <button id="btn-rear" class="pill accent">Rear</button>
+      </div>
+      <div class="dock-sep"></div>
+      <div class="dock-section">
+        <button class="pill active" data-cam="hero">Hero</button>
+        <button class="pill" data-cam="profile">Profile</button>
+        <button class="pill" data-cam="head">Head</button>
+        <button class="pill" data-cam="follow">Chase</button>
+      </div>
+    </nav>
+
+    <!-- Subtle Interaction Hint -->
+    <div class="hud-hint">
+      Drag to orbit · Scroll to zoom · <b>WASD</b> to ride · <b>Space</b> to rear · Click horse to pet
+    </div>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
